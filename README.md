@@ -1,36 +1,81 @@
 # Markdown WYSIWYG Editor
 
-## How to Build and Run
+A beautiful, modern, and themeable Markdown editor built with React, Tailwind CSS, shadcn/ui, and Marked.js. Features live preview, split view, auto-save, keyboard shortcuts, and theme customization.
 
-1. **Install TypeScript** (if not already installed):
-   ```pwsh
-   npm install -g typescript
+## Features
+
+- **Live Markdown Preview:** See your Markdown rendered in real time as you type.
+- **Split, Editor, and Preview Views:** Toggle between editing, previewing, or both.
+- **Auto-Save:** Optionally auto-save your work to local storage.
+- **Download & Upload:** Download your Markdown as a `.md` file or upload an existing one.
+- **Copy HTML/Markdown:** Copy the rendered HTML or raw Markdown to your clipboard.
+- **Word & Character Count:** Live statistics as you write.
+- **Sample Content:** Quickly load a sample Markdown document.
+- **Theme & Accent Customization:** Choose from multiple color themes and accent colors.
+- **Keyboard Shortcuts:**
+  - <kbd>Ctrl+S</kbd> to download
+  - <kbd>Ctrl+Shift+F</kbd> to toggle fullscreen
+- **Responsive & Accessible:** Works great on all devices and supports keyboard navigation.
+
+## Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd markdown-parser
    ```
-2. **Compile the TypeScript:**
-   ```pwsh
-   npx tsc
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   yarn install
    ```
-3. **Open `index.html` in your browser.**
-   - No server is required; it works as a static file.
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+4. **Open in your browser:**
+   Visit [http://localhost:5173](http://localhost:5173) (or the port shown in your terminal).
+
+### Build for Production
+
+```bash
+npm run build
+# or
+yarn build
+```
+The output will be in the `dist/` folder.
 
 ## Project Structure
-- `index.html` – Main HTML file, includes Tailwind CSS and Marked.js via CDN.
-- `main.ts` – TypeScript logic for two-way Markdown/WYSIWYG binding.
-- `main.js` – Compiled JavaScript (auto-generated).
-- `tsconfig.json` – TypeScript configuration.
 
-## Design Decisions
-- **Two-way binding:** Changes in either the Markdown textarea or the WYSIWYG pane update the other.
-- **Markdown parsing:** Uses the `marked` library for Markdown-to-HTML. A simple custom function is used for HTML-to-Markdown (can be improved for more accuracy).
-- **No frameworks:** Pure TypeScript and DOM manipulation for simplicity.
-- **Styling:** Tailwind CSS via CDN for a clean, responsive UI.
+- `App.tsx` – Main app entry, renders the Markdown editor.
+- `MarkdownEditor.tsx` – The core editor component with all features.
+- `components/` – UI components (Button, Card, Input, Textarea, ThemeProvider, ThemeSelector).
+- `theme.css` – Custom theme and accent color variables.
+- `input.css` / `output.css` – Tailwind CSS setup.
+- `index.html` – Main HTML file.
+- `vite.config.ts` – Vite configuration for development/build.
 
-## Known Limitations / Future Improvements
-- The HTML-to-Markdown conversion is basic and may not handle all edge cases or complex formatting.
-- Toolbar actions use `document.execCommand`, which is deprecated but widely supported. For production, consider a modern rich text editing library.
-- No local storage or export features yet.
-- No image or table support (can be added).
+## Customization
+
+- **Themes:** Choose from Light, Dark, Sepia, Nord, and Dracula.
+- **Accent Colors:** Blue, Purple, Orange, Green, Pink.
+- **Easily extendable:** Add more themes or accents in `ThemeProvider.tsx` and `theme.css`.
 
 ## Credits
-- [Marked.js](https://marked.js.org/) for Markdown parsing.
-- [Tailwind CSS](https://tailwindcss.com/) for styling.
+- [React](https://react.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+- [Marked.js](https://marked.js.org/)
+
+## License
+
+MIT
