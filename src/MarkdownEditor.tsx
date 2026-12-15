@@ -178,7 +178,7 @@ greet('World');
   const handleCopyHtml = () => {
     if (!markdown) return;
     
-    const html = marked.parse(markdown);
+    const html = marked.parse(markdown) as string;
     navigator.clipboard.writeText(html).then(() => {
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 2000);
@@ -405,7 +405,7 @@ greet('World');
                 <div
                   ref={previewRef}
                   className="border rounded-xl p-4 h-[calc(100vh-300px)] min-h-64 overflow-auto prose prose-slate dark:prose-invert max-w-none shadow-inner markdown-preview"
-                  dangerouslySetInnerHTML={{ __html: marked.parse(markdown) }}
+                  dangerouslySetInnerHTML={{ __html: marked.parse(markdown) as string }}
                 />
               </div>
             )}

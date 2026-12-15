@@ -5,8 +5,13 @@
     "strict": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": "./dist",
-    "rootDir": "."
+    "noEmit": true,
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx"
   },
-  "include": ["main.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "vite.config.ts"
+  ]
 }
