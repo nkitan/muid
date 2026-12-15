@@ -27,8 +27,8 @@ A beautiful, modern, and themeable Markdown editor built with React, Tailwind CS
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-repo-url>
-   cd markdown-parser
+   git clone https://github.com/nkitan/muid
+   cd muid
    ```
 2. **Install dependencies:**
    ```bash
@@ -56,13 +56,24 @@ The output will be in the `dist/` folder.
 
 ## Project Structure
 
-- `App.tsx` – Main app entry, renders the Markdown editor.
-- `MarkdownEditor.tsx` – The core editor component with all features.
-- `components/` – UI components (Button, Card, Input, Textarea, ThemeProvider, ThemeSelector).
-- `theme.css` – Custom theme and accent color variables.
-- `input.css` / `output.css` – Tailwind CSS setup.
-- `index.html` – Main HTML file.
+- `index.html` – Main HTML file (Vite entry).
+- `src/main.tsx` – React entry point; mounts `App` inside `ThemeProvider`.
+- `src/App.tsx` – Renders the Markdown editor.
+- `src/MarkdownEditor.tsx` – The core editor component with all features.
+- `src/components/` – UI components (Button, Card, Input, Textarea, ThemeProvider, ThemeSelector).
+- `src/theme.css` – Custom theme and accent color variables.
+- `src/index.css` – Tailwind CSS input; `src/output.css` is generated from it by `npm run build:css`.
+- `tailwind.config.js` – Tailwind theme (colors, typography, animations).
 - `vite.config.ts` – Vite configuration for development/build.
+
+## Development
+
+```bash
+npm run typecheck   # tsc --noEmit
+npm run build:css   # Regenerate src/output.css from src/index.css
+npm run build       # build:css + production build into dist/
+npm run preview     # Serve the production build
+```
 
 ## Customization
 
@@ -78,4 +89,4 @@ The output will be in the `dist/` folder.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).

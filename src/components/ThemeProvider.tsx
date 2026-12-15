@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-type Theme = 'light' | 'dark' | 'sepia' | 'nord' | 'dracula';
-type AccentColor = 'blue' | 'purple' | 'orange' | 'green' | 'pink';
+export type Theme = 'light' | 'dark' | 'sepia' | 'nord' | 'dracula';
+export type AccentColor = 'blue' | 'purple' | 'orange' | 'green' | 'pink';
 
 interface ThemeContextType {
   theme: Theme;

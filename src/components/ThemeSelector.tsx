@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { useTheme } from './ThemeProvider';
+import { useTheme, type AccentColor, type Theme } from './ThemeProvider';
 
 export function ThemeSelector() {
   const { theme, accentColor, setTheme, setAccentColor } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
 
-  const themes = [
+  const themes: { id: Theme; name: string; icon: string }[] = [
     { id: 'light', name: 'Light', icon: '☀️' },
     { id: 'dark', name: 'Dark', icon: '🌙' },
     { id: 'sepia', name: 'Sepia', icon: '📜' },
@@ -13,7 +13,7 @@ export function ThemeSelector() {
     { id: 'dracula', name: 'Dracula', icon: '🧛' },
   ];
 
-  const accentColors = [
+  const accentColors: { id: AccentColor; name: string; class: string }[] = [
     { id: 'blue', name: 'Blue', class: 'bg-primary-500' },
     { id: 'purple', name: 'Purple', class: 'bg-secondary-500' },
     { id: 'orange', name: 'Orange', class: 'bg-accent-500' },
@@ -43,7 +43,7 @@ export function ThemeSelector() {
                 {themes.map((t) => (
                   <button
                     key={t.id}
-                    onClick={() => setTheme(t.id as any)}
+                    onClick={() => setTheme(t.id)}
                     className={`flex flex-col items-center justify-center p-2 rounded hover:bg-surface-100 dark:hover:bg-surface-700 transition-colors ${
                       theme === t.id ? 'bg-surface-200 dark:bg-surface-700 ring-2 ring-primary-500' : ''
                     }`}
@@ -62,7 +62,7 @@ export function ThemeSelector() {
                 {accentColors.map((color) => (
                   <button
                     key={color.id}
-                    onClick={() => setAccentColor(color.id as any)}
+                    onClick={() => setAccentColor(color.id)}
                     className={`w-8 h-8 rounded-full ${color.class} ${
                       accentColor === color.id ? 'ring-2 ring-offset-2 ring-surface-900 dark:ring-surface-50' : ''
                     }`}
