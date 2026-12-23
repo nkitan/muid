@@ -1,7 +1,19 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  ACCENT_COLORS,
+  THEMES,
+  getBrowserStorage,
+  isAccentColor,
+  isDarkTheme,
+  isTheme,
+  resolveInitialAccent,
+  resolveInitialTheme,
+  writeStorage,
+  type AccentColor,
+  type Theme,
+} from '../utils/theme';
 
-export type Theme = 'light' | 'dark' | 'sepia' | 'nord' | 'dracula';
-export type AccentColor = 'blue' | 'purple' | 'orange' | 'green' | 'pink';
+export type { AccentColor, Theme };
 
 interface ThemeContextType {
   theme: Theme;
@@ -14,64 +26,67 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Initialize theme from localStorage or default to system preference
   const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('theme') as Theme;
-      if (savedTheme) return savedTheme;
-      
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'light';
+    const prefersDark =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return resolveInitialTheme(getBrowserStorage(), prefersDark);
   });
 
-  // Initialize accent color from localStorage or default to blue
-  const [accentColor, setAccentColorState] = useState<AccentColor>(() => {
-    if (typeof window !== 'undefined') {
-      return (localStorage.getItem('accentColor') as AccentColor) || 'blue';
-    }
-    return 'blue';
-  });
+  const [accentColor, setAccentColorState] = useState<AccentColor>(() =>
+    resolveInitialAccent(getBrowserStorage()),
+  );
 
-  // Update theme in localStorage and apply classes
-  const setTheme = (newTheme: Theme) => {
+  const setTheme = useCallback((newTheme: Theme) => {
+    if (!isTheme(newTheme)) {
+      return;
+    }
     setThemeState(newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
+    writeStorage(getBrowserStorage(), 'theme', newTheme);
+  }, []);
 
-  // Update accent color in localStorage
-  const setAccentColor = (color: AccentColor) => {
+  const setAccentColor = useCallback((color: AccentColor) => {
+    if (!isAccentColor(color)) {
+      return;
+    }
     setAccentColorState(color);
-    localStorage.setItem('accentColor', color);
-  };
+    writeStorage(getBrowserStorage(), 'accentColor', color);
+  }, []);
 
-  // Toggle between light and dark themes
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
+  const toggleTheme = useCallback(() => {
+    setThemeState((current) => {
+      const next: Theme = current === 'dark' ? 'light' : 'dark';
+      writeStorage(getBrowserStorage(), 'theme', next);
+      return next;
+    });
+  }, []);
 
-  // Apply theme classes to document
   useEffect(() => {
     const root = document.documentElement;
-    
-    // Remove all theme classes
-    root.classList.remove('light', 'dark', 'sepia', 'nord', 'dracula');
-    
-    // Add current theme class
+    root.classList.remove(...THEMES);
     root.classList.add(theme);
-    
-    // Remove all accent classes
-    root.classList.remove('accent-blue', 'accent-purple', 'accent-orange', 'accent-green', 'accent-pink');
-    
-    // Add current accent class
-    root.classList.add(`accent-${accentColor}`);
-  }, [theme, accentColor]);
+    // Tailwind's `dark:` variants key off the `dark` class. Dark palettes
+    // such as Dracula need it too; the theme's own CSS variables still win
+    // because they are defined later in the stylesheet.
+    if (isDarkTheme(theme) && theme !== 'dark') {
+      root.classList.add('dark');
+    }
+    root.style.colorScheme = isDarkTheme(theme) ? 'dark' : 'light';
+  }, [theme]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, accentColor, setTheme, setAccentColor, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove(...ACCENT_COLORS.map((color) => `accent-${color}`));
+    root.classList.add(`accent-${accentColor}`);
+  }, [accentColor]);
+
+  const value = useMemo(
+    () => ({ theme, accentColor, setTheme, setAccentColor, toggleTheme }),
+    [theme, accentColor, setTheme, setAccentColor, toggleTheme],
   );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
